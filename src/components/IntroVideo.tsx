@@ -58,7 +58,7 @@ export function IntroVideo({ onClose }: { onClose: () => void }) {
             preload="auto"
             className="block aspect-video w-full"
             onEnded={() => {
-              if (video.current) video.current.currentTime = 1.2; // rest on a bright frame, not the fade-out
+              if (video.current) video.current.currentTime = 2.0; // rest on a bright frame, not the fade-out
               setPhase('ended');
             }}
             onClick={() => phase === 'playing' && video.current?.paused && void video.current.play()}
