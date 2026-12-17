@@ -218,7 +218,7 @@ begin
       return jsonb_build_object('ok', false, 'code', 'too_few');
     end if;
 
-    update public.ss_participants set gives_to = null, revealed_at = null, device_hash = null;
+    update public.ss_participants set gives_to = null, revealed_at = null, device_hash = null where true;  -- 'where true': Supabase refuses updates with no filter from the API
 
     -- The draw: put everyone in a random order around a circle, then each
     -- person gives to the next one. This always gives a valid result:
@@ -244,7 +244,7 @@ begin
     update public.ss_event set drawn_at = now() where id = 1;
 
   elsif p_action = 'reset' then
-    update public.ss_participants set gives_to = null, revealed_at = null, device_hash = null;
+    update public.ss_participants set gives_to = null, revealed_at = null, device_hash = null where true;  -- 'where true': Supabase refuses updates with no filter from the API
     update public.ss_event set drawn_at = null where id = 1;
 
   elsif p_action = 'unlock' then
