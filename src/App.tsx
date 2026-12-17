@@ -6,6 +6,7 @@ import { Snow } from './components/Snow';
 import { GiftBox } from './components/GiftBox';
 import { Confetti } from './components/Confetti';
 import { MusicButton } from './components/MusicButton';
+import { IntroVideo } from './components/IntroVideo';
 
 type Screen = 'home' | 'pick' | 'reveal';
 
@@ -43,11 +44,19 @@ export default function App() {
     return () => document.removeEventListener('visibilitychange', onVisible);
   }, [load]);
 
+  // The team video plays first; the background music starts once it closes.
+  const [intro, setIntro] = useState(true);
+  const closeIntro = useCallback(() => {
+    setIntro(false);
+    startMusic();
+  }, []);
+
   useEffect(() => {
+    if (intro) return;
     const start = () => startMusic();
     window.addEventListener('pointerdown', start, { once: true });
     return () => window.removeEventListener('pointerdown', start);
-  }, []);
+  }, [intro]);
 
   const goHome = () => {
     setScreen('home');
@@ -94,7 +103,8 @@ export default function App() {
     <>
       <Snow />
       <SnowHills />
-      <MusicButton />
+      {!intro && <MusicButton />}
+      {intro && <IntroVideo onClose={closeIntro} />}
       {screen === 'home' && (
         <Home
           state={state}
